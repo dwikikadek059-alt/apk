@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>DRAGON — Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070611;
+    --card:#121018;
+    --glass: rgba(255,255,255,0.02);
+    --accent1:#ff2c8c;
+    --accent2:#ff6ea0;
+    --muted:#9b93a8;
+    --success:#9ff4c8;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    font-family:'Montserrat',system-ui,Arial;
+    background: linear-gradient(180deg,#05050a 0%, #0b0b12 100%);
+    color:#fff;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 18px;
+  }
+
+  @media (max-height:700px){
+    body{align-items:flex-start;padding-top:60px;}
+  }
+
+  .app{
+    width:380px;
+    max-width:96%;
+    border-radius:16px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+    border:1px solid rgba(255,255,255,0.03);
+    background: linear-gradient(180deg, rgba(255,255,255,0.008), rgba(255,255,255,0.004));
+  }
+
+  .header{
+    padding:14px 16px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:linear-gradient(90deg, rgba(255,44,140,0.02), transparent);
+    border-bottom:1px solid rgba(255,255,255,0.02);
+  }
+  .brand{font-weight:900;color:var(--accent1);letter-spacing:2px}
+  .header .back{margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px 10px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+  .view{padding:18px;min-height:480px;transition:transform .35s cubic-bezier(.2,.9,.2,1), opacity .25s; background:transparent}
+  .hidden{transform:translateX(20px);opacity:0;pointer-events:none;height:0;overflow:hidden}
+
+  .login-title{font-size:20px;text-align:center;color:var(--accent1);font-weight:900}
+  .login-sub{font-size:12px;text-align:center;color:var(--muted);margin-bottom:14px}
+  .login-card{background:linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.006));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+  .input{width:100%;padding:12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);color:#fff;margin-top:10px;font-size:14px}
+  .btn{width:100%;padding:12px;border-radius:10px;border:none;font-weight:800;letter-spacing:1px;cursor:pointer;margin-top:12px}
+  .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#0b0810}
+  .hint{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+
+  .hero{height:150px;border-radius:12px;overflow:hidden;border:3px solid rgba(255,44,140,0.08);display:flex;align-items:center;justify-content:center;margin:12px 0;cursor:pointer}
+  .hero img{width:100%;height:100%;object-fit:cover}
+  .panel-block{background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.006)); border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.02)}
+  .coins{display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;background:linear-gradient(90deg, rgba(255,44,140,0.02), rgba(90,20,80,0.02));border:1px solid rgba(255,255,255,0.02)}
+  .coin-icon{width:52px;height:52px;border-radius:12px;background:linear-gradient(180deg,#ffb86b,#ff6e3a);display:flex;align-items:center;justify-content:center;font-weight:900;color:#2a0e00;font-size:18px}
+  label{display:block;font-size:12px;color:var(--muted);margin-top:12px;margin-bottom:6px}
+  .select, .input-sm{width:100%;padding:12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);color:#fff;font-size:14px}
+  .btn.execute{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#0b0810;padding:14px;border-radius:10px;border:none;font-weight:800;margin-top:14px;width:100%}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:10px;border-radius:10px}
+  .device{margin-top:10px;background:rgba(10,40,60,0.06);padding:8px 10px;border-radius:8px;font-size:13px;color:#9fd9ff}
+  .note{font-size:12px;color:#ffd7e8;margin-top:8px;text-align:center}
+
+  .toast{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:26px;background:rgba(12,12,16,0.95);padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);color:#fff;font-weight:700;display:none;
+  }
+  .toast.show{display:block;animation:toastIn .35s ease}
+  @keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+  @media (max-width:420px){ .app{width:96%} .hero{height:130px} .coin-icon{width:48px;height:48px} }
+</style>
+</head>
+<body>
+  <div class="app" role="application" aria-label="Snowfork Panel">
+    <!-- LOGIN -->
+    <section id="view-login" class="view">
+      <div class="login-title">DRAGON V1.00</div>
+      <div class="login-sub">Masuk untuk melanjutkan</div>
+
+      <div class="login-card" aria-labelledby="loginform">
+        <label for="userInput" style="font-size:12px;color:var(--muted)">USERNAME</label>
+        <input id="userInput" class="input" placeholder="Username">
+        <label for="passInput" style="font-size:12px;color:var(--muted)">PASSWORD</label>
+        <input id="passInput" type="password" class="input" placeholder="Key">
+
+        <button id="loginSubmit" class="btn btn-primary">LOGIN ACCESS</button>
+      </div>
+
+      <div style="padding:14px;text-align:center;">
+        <button id="guestBtn" class="btn ghost" style="width:48%;margin-right:6px">Masuk sebagai Guest</button>
+        <button id="helpBtn" class="btn ghost" style="width:46%">Butuh Bantuan?</button>
+      </div>
+    </section>
+
+    <!-- PANEL -->
+    <section id="view-panel" class="view hidden" aria-hidden="true">
+      <div class="header">
+        <div class="brand">SNOWFORK</div>
+        <div style="font-size:12px;color:var(--muted);margin-left:6px">Panel</div>
+        <button id="logoutBtn" class="back" title="Logout">Logout</button>
+      </div>
+
+      <div style="padding:14px;">
+        <div class="hero" id="hero">
+          <img id="heroImg" src="https://i.imgur.com/3KXKX2q.png" alt="hero">
+          <div style="position:absolute;left:12px;bottom:10px;font-size:12px;color:rgba(255,255,255,0.8)">klik untuk ganti</div>
+        </div>
+
+        <div class="panel-block">
+          <div class="coins">
+            <div style="display:flex;gap:10px;align-items:center">
+              <div class="coin-icon" id="coinCount">4</div>
+              <div>
+                <div style="font-size:13px;color:var(--muted)">koin</div>
+                <div style="font-size:12px;color:#ffb0d1">Biaya: <b>1 koin per eksekusi</b></div>
+                <div style="font-size:11px;color:var(--muted);margin-top:6px">Koin harian sudah diambil hari ini</div>
+              </div>
+            </div>
+            <div style="margin-left:auto;color:var(--muted);text-align:right">
+              <div style="font-weight:700;color:var(--accent2)">4 koin tersedia</div>
+            </div>
+          </div>
+
+          <label for="target">TARGET IDENTIFIER</label>
+          <input id="target" class="input-sm" placeholder="Example: 628xxxx">
+
+          <label for="effect">SELECT BUG EFFECT</label>
+          <select id="effect" class="select">
+            <option value="">Select an effect</option>
+            <option value="freeze">Freeze screen</option>
+            <option value="popup">Popup</option>
+            <option value="sound">Play sound</option>
+            <option value="notify">Fake notification</option>
+          </select>
+
+          <button id="executeBtn" class="btn execute">EXECUTE COMMAND (1 KOIN)</button>
+
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button id="openLog" class="btn ghost" style="flex:1">Lihat Log</button>
+            <button id="buyBtn" class="btn ghost" style="flex:1">Beli Koin</button>
+          </div>
+
+          <div id="deviceId" class="device">Device ID: demo-61255f5c...</div>
+          <div class="note">Semua fungsi pengiriman belum terhubung — ini adalah UI client-side.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const DEMO_AUTH = { username: 'admin', password: '1234' };
+
+  const viewLogin = document.getElementById('view-login');
+  const viewPanel = document.getElementById('view-panel');
+  const loginSubmit = document.getElementById('loginSubmit');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const guestBtn = document.getElementById('guestBtn');
+  const helpBtn = document.getElementById('helpBtn');
+
+  const targetInput = document.getElementById('target');
+  const effectSelect = document.getElementById('effect');
+  const executeBtn = document.getElementById('executeBtn');
+  const coinCountEl = document.getElementById('coinCount');
+  const toastEl = document.getElementById('toast');
+
+  (function(){
+    const key = 'sf_device';
+    let id = localStorage.getItem(key);
+    if(!id){
+      id = 'dev-' + Math.random().toString(36).slice(2,10);
+      localStorage.setItem(key, id);
+    }
+    document.getElementById('deviceId').textContent = 'Device ID: ' + id;
+  })();
+
+  function showPanel(){
+    viewLogin.classList.add('hidden');
+    viewPanel.classList.remove('hidden');
+    viewPanel.setAttribute('aria-hidden', 'false');
+    viewLogin.setAttribute('aria-hidden', 'true');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function showLogin(){
+    viewPanel.classList.add('hidden');
+    viewLogin.classList.remove('hidden');
+    viewPanel.setAttribute('aria-hidden', 'true');
+    viewLogin.setAttribute('aria-hidden', 'false');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  loginSubmit.addEventListener('click', ()=>{
+    const u = document.getElementById('userInput').value.trim();
+    const p = document.getElementById('passInput').value.trim();
+    if(!u || !p){ toast('Isi username & password'); return; }
+    if(u === DEMO_AUTH.username && p === DEMO_AUTH.password){
+      localStorage.setItem('sf_logged_in', '1');
+      toast('Login berhasil');
+      setTimeout(showPanel, 400);
+    } else {
+      toast('Login gagal');
+    }
+  });
+
+  guestBtn.addEventListener('click', ()=>{
+    localStorage.setItem('sf_logged_in', 'guest');
+    toast('Masuk sebagai Guest');
+    setTimeout(showPanel, 300);
+  });
+
+  logoutBtn.addEventListener('click', ()=>{
+    localStorage.removeItem('sf_logged_in');
+    toast('Logout');
+    setTimeout(showLogin, 300);
+  });
+
+  (function(){
+    const s = localStorage.getItem('sf_logged_in');
+    if(s) showPanel();
+  })();
+
+  document.getElementById('hero').addEventListener('click', ()=>{
+    const url = prompt('Masukkan URL gambar (https://...) atau batal:');
+    if(!url) return;
+    if(!/^https?:\/\//i.test(url)){ toast('URL tidak valid'); return; }
+    document.getElementById('heroImg').src = url;
+  });
+
+  executeBtn.addEventListener('click', ()=>{
+    const tgt = targetInput.value.trim();
+    const ef = effectSelect.value;
+    if(!tgt){ toast('Masukkan target identifier'); return; }
+    if(!ef){ toast('Pilih effect'); return; }
+
+    let coins = parseInt(localStorage.getItem('sf_coins') || '4', 10);
+    if(coins <= 0){ toast('Koin tidak cukup'); return; }
+
+    coins -= 1;
+    localStorage.setItem('sf_coins', coins.toString());
+    coinCountEl.textContent = coins;
+
+    const logs = JSON.parse(localStorage.getItem('sf_logs') || '[]');
+    logs.unshift({time: new Date().toISOString(), target: tgt, effect: ef});
+    localStorage.setItem('sf_logs', JSON.stringify(logs));
+
+    toast('Perintah dieksekusi — status: terkirim ke antrian UI');
+  });
+
+  document.getElementById('openLog').addEventListener('click', ()=>{
+    const logs = JSON.parse(localStorage.getItem('sf_logs') || '[]');
+    if(!logs.length){ toast('Belum ada riwayat'); return; }
+    let txt = logs.slice(0,20).map(l=> `${l.time} — ${l.target} — ${l.effect}`).join('\n');
+    const w = window.open('', '_blank', 'noopener');
+    w.document.write('<pre style="white-space:pre-wrap;font-family:monospace;padding:14px">'+txt+'</pre>');
+  });
+
+  document.getElementById('buyBtn').addEventListener('click', ()=>{
+    let coins = parseInt(localStorage.getItem('sf_coins') || '4', 10);
+    const add = parseInt(prompt('Jumlah koin yang ingin ditambahkan:', '1') || '0', 10);
+    if(!add || add <= 0) return;
+    coins += add;
+    localStorage.setItem('sf_coins', coins.toString());
+    coinCountEl.textContent = coins;
+    toast('Koin berhasil ditambahkan');
+  });
+
+  (function(){
+    const c = parseInt(localStorage.getItem('sf_coins') || '4', 10);
+    coinCountEl.textContent = c;
+  })();
+
+  helpBtn.addEventListener('click', ()=> {
+    alert('Petunjuk: UI ini murni client-side. Untuk menghubungkan fungsi pengiriman, siapkan backend API dan integrasikan di bagian executeBtn.');
+  });
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    setTimeout(()=> toastEl.classList.remove('show'), 2500);
+  }
+</script>
+</body>
+  </html>
